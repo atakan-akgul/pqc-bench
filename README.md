@@ -41,7 +41,9 @@ geçiş önerisi araçlarını değerlendirmek için açık bir benchmark. Bitir
 
 ## Çalıştırma
 GitHub Actions iş akışı (`.github/workflows/bench.yml`) projeyi derler, CBOMkit-action ve CBOMkit-theia'yı
-sabitlenmiş commit'lerle çalıştırır ve sonuçları `pqc-bench-sonuclari` artifact'i olarak yükler.
+sabitlenmiş commit'lerle çalıştırır, pqplan'ı (github.com/atakan-akgul/pqplan) kurup çalıştırır ve üç koşulu
+(yalnızca CBOMkit / yalnızca pqplan / birlikte) `tools/evaluate.py` ile değerlendirir. Sonuçlar
+`pqc-bench-sonuclari` artifact'i olarak yüklenir; tez için kullanılanlar `results/` altına arşivlenir.
 
 ## Durum
 - v0.1 (3 Aralık 2026): API, kütüphane, bağımlılık ve kod düzeyindeki negatif vakalar (34/53).

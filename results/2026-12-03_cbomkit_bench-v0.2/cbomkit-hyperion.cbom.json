@@ -1,0 +1,698 @@
+{
+  "bomFormat" : "CycloneDX",
+  "specVersion" : "1.6",
+  "serialNumber" : "urn:uuid:6631c000-6b05-45a5-8bea-b3b2f68ed2f8",
+  "version" : 1,
+  "metadata" : {
+    "timestamp" : "2026-12-03T12:21:23Z",
+    "tools" : {
+      "services" : [
+        {
+          "provider" : {
+            "name" : "PQCA"
+          },
+          "name" : "CBOMkit"
+        }
+      ]
+    },
+    "properties" : [
+      {
+        "name" : "gitUrl",
+        "value" : "https://github.com/atakan-akgul/pqc-bench"
+      },
+      {
+        "name" : "revision",
+        "value" : "main"
+      },
+      {
+        "name" : "commit",
+        "value" : "07fe6a79042a3c1d856c178ce841c5e521c76eac"
+      }
+    ]
+  },
+  "components" : [
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "25b9e8fa-aa57-492e-a1d0-26045865283a",
+      "name" : "key@25b9e8fa-aa57-492e-a1d0-26045865283a",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 26,
+            "offset" : 31,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key",
+          "size" : 2048
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "a6d5c928-b04a-42f6-ac6f-9cdf26c0547c",
+      "name" : "MGF1",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 60,
+            "offset" : 24,
+            "additionalContext" : "javax.crypto.Cipher#getInstance(Ljava/lang/String;)Ljavax/crypto/Cipher;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "other"
+        },
+        "oid" : "1.2.840.113549.1.1.8"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "627f1ae6-4afa-4dde-b574-db2c37e2126d",
+      "name" : "key@627f1ae6-4afa-4dde-b574-db2c37e2126d",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 83,
+            "offset" : 31,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "1a56579c-e8dc-4696-a6b2-14721aa79a5e",
+      "name" : "ECDH",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 52,
+            "offset" : 26,
+            "additionalContext" : "javax.crypto.KeyAgreement#getInstance(Ljava/lang/String;)Ljavax/crypto/KeyAgreement;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "key-agree"
+        },
+        "oid" : "1.3.132.1.12"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "5b6e30bf-3ea1-44d6-a9b9-aedc0f62bab8",
+      "name" : "SHA-1",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 92,
+            "offset" : 27,
+            "additionalContext" : "java.security.MessageDigest#getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "hash",
+          "parameterSetIdentifier" : "160",
+          "cryptoFunctions" : [
+            "digest"
+          ]
+        },
+        "oid" : "1.3.14.3.2.26"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "5ebde0ce-2470-455c-a5f7-aa4209c7c426",
+      "name" : "RSA-OAEP",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 60,
+            "offset" : 24,
+            "additionalContext" : "javax.crypto.Cipher#getInstance(Ljava/lang/String;)Ljavax/crypto/Cipher;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "pke",
+          "parameterSetIdentifier" : "2048",
+          "mode" : "ecb",
+          "padding" : "oaep",
+          "cryptoFunctions" : [
+            "encapsulate"
+          ]
+        },
+        "oid" : "1.2.840.113549.1.1.7"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "614a34e1-b361-41a4-b9ad-0b6516a2f576",
+      "name" : "iv@614a34e1-b361-41a4-b9ad-0b6516a2f576",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 43,
+            "offset" : 50,
+            "additionalContext" : "javax.crypto.spec.GCMParameterSpec#<init>(I[B)V"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "initialization-vector",
+          "size" : 96
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "d36415a4-c59b-4e39-907b-f72a746bbc33",
+      "name" : "AES-GCM",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/BouncyCastleCases.java",
+            "line" : 29,
+            "offset" : 55,
+            "additionalContext" : "org.bouncycastle.crypto.engines.AESEngine#newInstance()Lorg/bouncycastle/crypto/MultiBlockCipher;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "ae",
+          "parameterSetIdentifier" : "128",
+          "mode" : "gcm",
+          "cryptoFunctions" : [
+            "encrypt"
+          ]
+        },
+        "oid" : "2.16.840.1.101.3.4.1"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "ee99781b-0587-4149-a9b5-3638c17a3033",
+      "name" : "key@ee99781b-0587-4149-a9b5-3638c17a3033",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 49,
+            "offset" : 31,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "3df6e155-0133-4d61-9a0d-8671060eefde",
+      "name" : "RSA-2048",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/BouncyCastleCases.java",
+            "line" : 22,
+            "offset" : 38,
+            "additionalContext" : "org.bouncycastle.crypto.generators.RSAKeyPairGenerator#<init>()V"
+          },
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 26,
+            "offset" : 31,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "pke",
+          "parameterSetIdentifier" : "2048"
+        },
+        "oid" : "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "caa38655-061f-4fd6-baf5-5495fac64a1d",
+      "name" : "AES-128-GCM",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 42,
+            "offset" : 24,
+            "additionalContext" : "javax.crypto.Cipher#getInstance(Ljava/lang/String;)Ljavax/crypto/Cipher;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "ae",
+          "parameterSetIdentifier" : "128",
+          "mode" : "gcm",
+          "cryptoFunctions" : [
+            "encrypt"
+          ]
+        },
+        "oid" : "2.16.840.1.101.3.4.1"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "82f114b4-cd25-4d55-9f21-b7ea1ce6286b",
+      "name" : "AES",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/BouncyCastleCases.java",
+            "line" : 29,
+            "offset" : 55,
+            "additionalContext" : "org.bouncycastle.crypto.engines.AESEngine#newInstance()Lorg/bouncycastle/crypto/MultiBlockCipher;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "block-cipher",
+          "parameterSetIdentifier" : "128"
+        },
+        "oid" : "2.16.840.1.101.3.4.1"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "5a1e5ccb-53f5-4e12-a742-94429682e68d",
+      "name" : "AES-256",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 37,
+            "offset" : 26,
+            "additionalContext" : "javax.crypto.KeyGenerator#getInstance(Ljava/lang/String;)Ljavax/crypto/KeyGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "block-cipher",
+          "parameterSetIdentifier" : "256",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        },
+        "oid" : "2.16.840.1.101.3.4.1"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "b140bbdd-60dc-44ab-bddb-2e907a6968bd",
+      "name" : "ML-KEM-768",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 83,
+            "offset" : 31,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "kem",
+          "parameterSetIdentifier" : "768",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        },
+        "oid" : "2.16.840.1.101.3.4.4.2"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "0da4cd3e-1a33-4ca9-bd88-0a0d38cb2771",
+      "name" : "key@0da4cd3e-1a33-4ca9-bd88-0a0d38cb2771",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 49,
+            "offset" : 31,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "e617fcfd-1a57-410a-8421-dc8e1fbd1017",
+      "name" : "Ed25519",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 67,
+            "offset" : 21,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 68,
+            "offset" : 24,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;)Ljava/security/Signature;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "signature",
+          "curve" : "Edwards25519",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        },
+        "oid" : "1.3.101.112"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "7261a51d-03bf-42dd-98fd-7c3b0b9b08d9",
+      "name" : "TLSv1.3",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 76,
+            "offset" : 25,
+            "additionalContext" : "javax.net.ssl.SSLContext#getInstance(Ljava/lang/String;)Ljavax/net/ssl/SSLContext;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "protocol",
+        "protocolProperties" : {
+          "type" : "tls",
+          "version" : "1.3"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "f473b31e-8f42-42ad-8fc4-f6fcbae5d377",
+      "name" : "SHA-256",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 29,
+            "offset" : 24,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;)Ljava/security/Signature;"
+          },
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 60,
+            "offset" : 24,
+            "additionalContext" : "javax.crypto.Cipher#getInstance(Ljava/lang/String;)Ljavax/crypto/Cipher;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "hash",
+          "parameterSetIdentifier" : "256",
+          "cryptoFunctions" : [
+            "digest"
+          ]
+        },
+        "oid" : "2.16.840.1.101.3.4.2.1"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "31eec966-9d32-4063-9b17-f31bd7262de9",
+      "name" : "key@31eec966-9d32-4063-9b17-f31bd7262de9",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 67,
+            "offset" : 21,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key"
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "76601235-46a3-4024-94cd-9b9894e36d78",
+      "name" : "secret-key@76601235-46a3-4024-94cd-9b9894e36d78",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 37,
+            "offset" : 26,
+            "additionalContext" : "javax.crypto.KeyGenerator#getInstance(Ljava/lang/String;)Ljavax/crypto/KeyGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "related-crypto-material",
+        "relatedCryptoMaterialProperties" : {
+          "type" : "secret-key",
+          "size" : 256
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "40d93e7e-cd5c-418c-adec-a8e159d701e2",
+      "name" : "RSA-PKCS1-1.5-SHA-256",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 29,
+            "offset" : 24,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;)Ljava/security/Signature;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "signature",
+          "parameterSetIdentifier" : "2048",
+          "cryptoFunctions" : [
+            "sign"
+          ]
+        },
+        "oid" : "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "2badc858-0724-49df-b81d-15f28d56f7b0",
+      "name" : "EC",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 49,
+            "offset" : 31,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "pke",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "d01f71d4-8660-47ee-9eda-827d6a9eda07",
+      "name" : "SHA-512",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 67,
+            "offset" : 21,
+            "additionalContext" : "java.security.KeyPairGenerator#getInstance(Ljava/lang/String;)Ljava/security/KeyPairGenerator;"
+          },
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 68,
+            "offset" : 24,
+            "additionalContext" : "java.security.Signature#getInstance(Ljava/lang/String;)Ljava/security/Signature;"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "hash",
+          "parameterSetIdentifier" : "512",
+          "cryptoFunctions" : [
+            "digest"
+          ]
+        },
+        "oid" : "2.16.840.1.101.3.4.2.3"
+      }
+    },
+    {
+      "type" : "cryptographic-asset",
+      "bom-ref" : "954d6a79-9bfe-419a-a839-9be1356f2002",
+      "name" : "EC-secp256r1",
+      "evidence" : {
+        "occurrences" : [
+          {
+            "location" : "src/main/java/org/pqcbench/api/JcaCases.java",
+            "line" : 50,
+            "offset" : 27,
+            "additionalContext" : "java.security.spec.ECGenParameterSpec#<init>(Ljava/lang/String;)V"
+          }
+        ]
+      },
+      "cryptoProperties" : {
+        "assetType" : "algorithm",
+        "algorithmProperties" : {
+          "primitive" : "pke",
+          "curve" : "secp256r1",
+          "cryptoFunctions" : [
+            "keygen"
+          ]
+        },
+        "oid" : "1.2.840.10045.2.1"
+      }
+    }
+  ],
+  "dependencies" : [
+    {
+      "ref" : "caa38655-061f-4fd6-baf5-5495fac64a1d",
+      "dependsOn" : [
+        "614a34e1-b361-41a4-b9ad-0b6516a2f576"
+      ]
+    },
+    {
+      "ref" : "ee99781b-0587-4149-a9b5-3638c17a3033",
+      "dependsOn" : [
+        "2badc858-0724-49df-b81d-15f28d56f7b0"
+      ]
+    },
+    {
+      "ref" : "40d93e7e-cd5c-418c-adec-a8e159d701e2",
+      "dependsOn" : [
+        "f473b31e-8f42-42ad-8fc4-f6fcbae5d377"
+      ]
+    },
+    {
+      "ref" : "0da4cd3e-1a33-4ca9-bd88-0a0d38cb2771",
+      "dependsOn" : [
+        "954d6a79-9bfe-419a-a839-9be1356f2002"
+      ]
+    },
+    {
+      "ref" : "76601235-46a3-4024-94cd-9b9894e36d78",
+      "dependsOn" : [
+        "5a1e5ccb-53f5-4e12-a742-94429682e68d"
+      ]
+    },
+    {
+      "ref" : "5ebde0ce-2470-455c-a5f7-aa4209c7c426",
+      "dependsOn" : [
+        "f473b31e-8f42-42ad-8fc4-f6fcbae5d377",
+        "a6d5c928-b04a-42f6-ac6f-9cdf26c0547c"
+      ]
+    },
+    {
+      "ref" : "e617fcfd-1a57-410a-8421-dc8e1fbd1017",
+      "dependsOn" : [
+        "d01f71d4-8660-47ee-9eda-827d6a9eda07"
+      ]
+    },
+    {
+      "ref" : "25b9e8fa-aa57-492e-a1d0-26045865283a",
+      "dependsOn" : [
+        "3df6e155-0133-4d61-9a0d-8671060eefde"
+      ]
+    },
+    {
+      "ref" : "627f1ae6-4afa-4dde-b574-db2c37e2126d",
+      "dependsOn" : [
+        "b140bbdd-60dc-44ab-bddb-2e907a6968bd"
+      ]
+    },
+    {
+      "ref" : "31eec966-9d32-4063-9b17-f31bd7262de9",
+      "dependsOn" : [
+        "e617fcfd-1a57-410a-8421-dc8e1fbd1017"
+      ]
+    }
+  ]
+}

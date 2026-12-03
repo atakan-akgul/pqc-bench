@@ -119,6 +119,7 @@ def findings(cbom_paths):
         for comp in bom.get("components") or []:
             if comp.get("type") in ("library", "framework"):
                 libs.append(f"{comp.get('group', '')}:{comp.get('name', '')} {comp.get('purl', '')}")
+                continue  # bağımlılıklar satır bölgeleriyle değil, DEP_KEYS ile eşleştirilir
             for o in ((comp.get("evidence") or {}).get("occurrences") or []):
                 loc = re.sub(r"^\./", "", o.get("location") or "")
                 out.append({"name": comp.get("name"), "file": loc, "line": o.get("line")})

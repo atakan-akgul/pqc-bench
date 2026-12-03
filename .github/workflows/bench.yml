@@ -32,6 +32,18 @@ jobs:
       - name: Bagimlilik agacini kaydet
         run: mvn -B dependency:tree -DoutputFile=dependency-tree.txt
 
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: pqplan kur ve calistir
+        run: |
+          pip install "git+https://github.com/atakan-akgul/pqplan@main"
+          pqplan --version | tee pqplan-version.txt
+          git ls-remote https://github.com/atakan-akgul/pqplan refs/heads/main | tee -a pqplan-version.txt
+          pqplan scan . --dep-tree dependency-tree.txt --out pqplan-out
+
       - name: CBOMkit-action imaj surumunu kaydet
         run: |
           docker pull ghcr.io/cbomkit/cbomkit-action:edge
@@ -58,6 +70,14 @@ jobs:
           /tmp/cbomkit-theia dir . --ignore "target/,.git/,src/test/" > theia-dir.json
           /tmp/cbomkit-theia dir . --ignore "target/,.git/,src/test/" -b cbom/cbom.json > theia-enriched.json || echo "enrich adimi basarisiz" > theia-enriched.err
 
+      - name: Uc kosulu degerlendir (yalniz CBOMkit / yalniz pqplan / birlikte)
+        run: |
+          mkdir -p degerlendirme
+          python3 tools/evaluate.py theia-enriched.json > degerlendirme/1-cbomkit.md || true
+          python3 tools/evaluate.py pqplan-out/cbom.json > degerlendirme/2-pqplan.md
+          python3 tools/evaluate.py theia-enriched.json pqplan-out/cbom.json > degerlendirme/3-birlikte.md || true
+          for f in degerlendirme/*.md; do echo "== $f"; grep -E "toplam|precision" "$f"; done
+
       - name: Sonuclari yukle
         uses: actions/upload-artifact@v4
         with:
@@ -69,4 +89,7 @@ jobs:
             cbomkit-action-image.txt
             dependency-tree.txt
             expected/labels.yaml
+            pqplan-out/
+            pqplan-version.txt
+            degerlendirme/
           if-no-files-found: warn

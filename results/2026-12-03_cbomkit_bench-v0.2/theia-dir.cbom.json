@@ -1,0 +1,431 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:71687c36-1674-487e-a462-0f8b6cfdee16",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-03T12:22:10Z",
+    "tools": {
+      "services": [
+        {
+          "provider": {
+            "name": "PQCA"
+          },
+          "name": "cbomkit-theia",
+          "version": "edge",
+          "services": [
+            {
+              "name": "Certificate File Plugin"
+            },
+            {
+              "name": "Secret Detection Plugin"
+            },
+            {
+              "name": "OpenSSL Config Plugin"
+            },
+            {
+              "name": "Problematic CA Detection Plugin"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "bf8a124e-c366-4930-be7d-e63f3b8d3ef4",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/resources/tls/ca/root-ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "47e76b45-3285-43d3-a007-a8fd216484ae",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/resources/tls/ca/root-ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "2c63d789-24f2-44ff-b219-f17dd7dd34e3",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/resources/tls/ca/root-ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "97e545a2-f28b-47b9-b1e8-b4c30facaf91",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/resources/tls/ca/root-ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "5c37cffc-ae8d-4c40-b301-22463f2a132d",
+      "type": "cryptographic-asset",
+      "name": "RSA-4096",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/resources/tls/ca/root-ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "97e545a2-f28b-47b9-b1e8-b4c30facaf91",
+          "value": "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA1Wlfq2L43TrVWb0Mgy/A6nBgYCVQ2Lmx8vfl1Sz2vJxlh4NTdUyt46GVPurrXVRxURCLev0QEYlXU+XU6bwNBNtHRSM1lfy6CXxXBEuEN8JE0GeburhT1ZDGLHRz9YU6ZDVQva1ei7tNA0xbkWq5YElx/tzvSDkR1M3ILsnm+ZqJpCnz2yPA+uZgsWI1vQ2GB35ARXyd2s+oPXNyZc8hOraU9KXMT2i+U9VRZGmW6CMs6eB8H1tNbYjwX4I5m61tLNSzL7D9k1Ov8ONeQ3wCPGJTSMk6qOAopATpwjTu16aMLPm/TwyzYfqnFCgni7r+U8rT+LHqniZEFd90ZcYNjDa+DAdnJ3+g2Z24/bWhqbiZL1H8GAX5py3nqPms76eHtnFpCq6M/NUKiR5wOYD4fsS+6xSDTBS5YxHIX2ht70OsDGfT0Z14sNdy6POIlHbScSa9EzhYVkRvcIFnOHgm+U5k6ytFath1pQXC7zs5df26UvX3Fu1mldw0YUYV0v/eRloJDm3bsnDzP7K3A8x+3CEBBInXgdUI3kPcR3TovEAC+vEH7FWVp3pe1MBQBuW9Wq/97pTRMu8XRnAZKrIMqQF7W5pj+NW2zJwrLwe+snyTFHTXcK7LybTOuKRhT+FDCrEtDS/yi1Oyg5xgSBHMCmkDfCyjteisTktw2fXUfWkCAwEAAQ==",
+          "size": 4096,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "955a3261-411c-48cb-b49e-9813f52e5c22",
+      "type": "cryptographic-asset",
+      "name": "PQC Bench Root CA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/resources/tls/ca/root-ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "PQC Bench Root CA",
+          "issuerName": "PQC Bench Root CA",
+          "notValidBefore": "2026-12-03T08:03:27Z",
+          "notValidAfter": "2046-11-28T08:03:27Z",
+          "signatureAlgorithmRef": "2c63d789-24f2-44ff-b219-f17dd7dd34e3",
+          "subjectPublicKeyRef": "5c37cffc-ae8d-4c40-b301-22463f2a132d",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "43bf6f4f-ac50-494a-89d5-b9c947903581",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/resources/tls/ec/server-ec.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "a062fdf2-a346-402a-958c-386c14181380",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/resources/tls/ec/server-ec.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "691a17f5-1df8-4b62-9a0e-488ec19a942a",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/resources/tls/ec/server-ec.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "ce9a3632-c02f-4adb-b598-b6d6d9592494",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/resources/tls/ec/server-ec.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "bom-ref": "7bd7eb67-21f3-4857-b671-f90c4cc36e5a",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/resources/tls/ec/server-ec.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "ce9a3632-c02f-4adb-b598-b6d6d9592494",
+          "value": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEqiGHZgb38pbzVq2LzcxquVwK22fmUXo5UNEg2KQ2HmWBeOLvKV4ENv0nozJ3MBZD3GD2NGZ+pMAki89/xIIw8g==",
+          "format": "PEM"
+        },
+        "oid": "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "bom-ref": "ad9fd98b-c876-42e9-802c-c5534f9ce357",
+      "type": "cryptographic-asset",
+      "name": "localhost",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/resources/tls/ec/server-ec.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "localhost",
+          "issuerName": "PQC Bench Root CA",
+          "notValidBefore": "2026-12-03T08:03:27Z",
+          "notValidAfter": "2027-12-03T08:03:27Z",
+          "signatureAlgorithmRef": "691a17f5-1df8-4b62-9a0e-488ec19a942a",
+          "subjectPublicKeyRef": "7bd7eb67-21f3-4857-b671-f90c4cc36e5a",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "pkcs12-file",
+      "description": "Found a PKCS #12 file, which commonly contain bundled private keys.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/resources/tls/ca/truststore.p12",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "unknown"
+        }
+      }
+    },
+    {
+      "bom-ref": "f50bd732-3570-41a9-af4a-9cc4feaf83d3",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "description": "Curve: P-256;Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/resources/tls/ec/server-ec.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PEM"
+        }
+      }
+    },
+    {
+      "bom-ref": "d80f254b-80f5-4627-8561-48075fe73f45",
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/resources/tls/ec/server-ec.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "value": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEqiGHZgb38pbzVq2LzcxquVwK22fmUXo5UNEg2KQ2HmWBeOLvKV4ENv0nozJ3MBZD3GD2NGZ+pMAki89/xIIw8g==",
+          "format": "PEM"
+        },
+        "oid": "1.2.840.10045.2.1"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "pkcs12-file",
+      "description": "Found a PKCS #12 file, which commonly contain bundled private keys.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/resources/tls/p12/kafka-client.p12",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "unknown"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "pkcs12-file",
+      "description": "Found a PKCS #12 file, which commonly contain bundled private keys.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/resources/tls/p12/server.p12",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "unknown"
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "2c63d789-24f2-44ff-b219-f17dd7dd34e3",
+      "dependsOn": [
+        "bf8a124e-c366-4930-be7d-e63f3b8d3ef4",
+        "47e76b45-3285-43d3-a007-a8fd216484ae"
+      ]
+    },
+    {
+      "ref": "691a17f5-1df8-4b62-9a0e-488ec19a942a",
+      "dependsOn": [
+        "43bf6f4f-ac50-494a-89d5-b9c947903581",
+        "a062fdf2-a346-402a-958c-386c14181380"
+      ]
+    }
+  ]
+}
