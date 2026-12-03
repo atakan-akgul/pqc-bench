@@ -1,0 +1,784 @@
+# OTOMATİK ÜRETİLDİ: tools/gen_labels.py — elle düzenlemeyin.
+# Beklenen öncelikler: karar tablosu v1 (dondurulmuş, 2026-12-03).
+# Beklenen öneri sınıfları geçicidir; bilgi tabanı dondurulunca (2027-03-01) gözden geçirilecek.
+schema_version: 1
+decision_table: v1
+cases:
+  - id: A-JCA-01
+    positive: true
+    category: api
+    component: "JDK"
+    file: "src/main/java/org/pqcbench/api/JcaCases.java"
+    marker: "CASE A-JCA-01"
+    usage_type: SIG
+    algorithm: "SHA256withRSA / RSA-2048"
+    data_lifetime: "uzun"
+    exposure: "-"
+    definition: "kod"
+    scenario: "Uzun süre doğrulanabilir kalması gereken dekont imzası"
+    expected_priority: "Yüksek"
+    priority_rule: "puan 3"
+    expected_action: R3
+    core: true
+    implemented: true
+  - id: A-JCA-02
+    positive: true
+    category: api
+    component: "JDK"
+    file: "src/main/java/org/pqcbench/api/JcaCases.java"
+    marker: "CASE A-JCA-02"
+    usage_type: SYM
+    algorithm: "AES-256-GCM"
+    data_lifetime: "-"
+    exposure: "-"
+    definition: "kod"
+    scenario: "Kayıt şifreleme"
+    expected_priority: "Düşük"
+    priority_rule: "K1"
+    expected_action: R7
+    core: true
+    implemented: true
+  - id: A-JCA-03
+    positive: true
+    category: api
+    component: "JDK"
+    file: "src/main/java/org/pqcbench/api/JcaCases.java"
+    marker: "CASE A-JCA-03"
+    usage_type: KE
+    algorithm: "ECDH P-256"
+    data_lifetime: "uzun"
+    exposure: "iç"
+    definition: "kod"
+    scenario: "İç arşiv servisine giden uzun saklanan verinin anahtarı"
+    expected_priority: "Kritik"
+    priority_rule: "puan 4"
+    expected_action: R2
+    core: true
+    implemented: true
+  - id: A-JCA-04
+    positive: true
+    category: api
+    component: "JDK"
+    file: "src/main/java/org/pqcbench/api/JcaCases.java"
+    marker: "CASE A-JCA-04"
+    usage_type: KE
+    algorithm: "RSA-OAEP-256"
+    data_lifetime: "uzun"
+    exposure: "dış"
+    definition: "kod"
+    scenario: "İş ortağına kişisel veri için anahtar taşıma"
+    expected_priority: "Kritik"
+    priority_rule: "puan 5"
+    expected_action: R2
+    core: true
+    implemented: true
+  - id: A-JCA-05
+    positive: true
+    category: api
+    component: "JDK"
+    file: "src/main/java/org/pqcbench/api/JcaCases.java"
+    marker: "CASE A-JCA-05"
+    usage_type: SIG
+    algorithm: "Ed25519"
+    data_lifetime: "kısa"
+    exposure: "-"
+    definition: "kod"
+    scenario: "Webhook istek imzası"
+    expected_priority: "Orta"
+    priority_rule: "puan 2"
+    expected_action: R3
+    core: false
+    implemented: true
+  - id: A-JCA-06
+    positive: true
+    category: api
+    component: "JDK"
+    file: "src/main/java/org/pqcbench/api/JcaCases.java"
+    marker: "CASE A-JCA-06"
+    usage_type: KE
+    algorithm: "TLSv1.3"
+    data_lifetime: "kısa"
+    exposure: "dış"
+    definition: "kod"
+    scenario: "Dış API'ye TLS istemci bağlantısı"
+    expected_priority: "Kritik"
+    priority_rule: "puan 4"
+    expected_action: R1
+    core: true
+    implemented: true
+  - id: A-JCA-07
+    positive: true
+    category: api
+    component: "JDK"
+    file: "src/main/java/org/pqcbench/api/JcaCases.java"
+    marker: "CASE A-JCA-07"
+    usage_type: PQC
+    algorithm: "ML-KEM-768"
+    data_lifetime: "-"
+    exposure: "-"
+    definition: "kod"
+    scenario: "PQC anahtar kapsülleme"
+    expected_priority: "Düşük"
+    priority_rule: "K6"
+    expected_action: R7
+    core: true
+    implemented: true
+  - id: A-JCA-08
+    positive: true
+    category: api
+    component: "JDK"
+    file: "src/main/java/org/pqcbench/api/JcaCases.java"
+    marker: "CASE A-JCA-08"
+    usage_type: SYM
+    algorithm: "SHA-1"
+    data_lifetime: "-"
+    exposure: "-"
+    definition: "kod"
+    scenario: "Dosya bütünlük kontrolü"
+    expected_priority: "Orta"
+    priority_rule: "K7"
+    expected_action: R6
+    core: false
+    implemented: true
+  - id: A-BC-01
+    positive: true
+    category: api
+    component: "BouncyCastle"
+    file: "src/main/java/org/pqcbench/api/BouncyCastleCases.java"
+    marker: "CASE A-BC-01"
+    usage_type: SIG
+    algorithm: "RSA-2048 keygen"
+    data_lifetime: "uzun"
+    exposure: "-"
+    definition: "kod"
+    scenario: "Arşiv imzalama anahtarı"
+    expected_priority: "Yüksek"
+    priority_rule: "puan 3"
+    expected_action: R3
+    core: true
+    implemented: true
+  - id: A-BC-02
+    positive: true
+    category: api
+    component: "BouncyCastle"
+    file: "src/main/java/org/pqcbench/api/BouncyCastleCases.java"
+    marker: "CASE A-BC-02"
+    usage_type: SYM
+    algorithm: "AES-GCM"
+    data_lifetime: "-"
+    exposure: "-"
+    definition: "kod"
+    scenario: "Şifreleme"
+    expected_priority: "Düşük"
+    priority_rule: "K1"
+    expected_action: R7
+    core: false
+    implemented: true
+  - id: L-JJWT-01
+    positive: true
+    category: library
+    component: "jjwt"
+    file: "src/main/java/org/pqcbench/library/JjwtCases.java"
+    marker: "CASE L-JJWT-01"
+    usage_type: SIG
+    algorithm: "RS256"
+    data_lifetime: "kısa"
+    exposure: "-"
+    definition: "kod"
+    scenario: "Erişim token'ı"
+    expected_priority: "Orta"
+    priority_rule: "puan 2"
+    expected_action: R4
+    core: true
+    implemented: true
+  - id: L-JJWT-02
+    positive: true
+    category: library
+    component: "jjwt"
+    file: "src/main/java/org/pqcbench/library/JjwtCases.java"
+    marker: "CASE L-JJWT-02"
+    usage_type: SIG
+    algorithm: "ES256"
+    data_lifetime: "kısa"
+    exposure: "-"
+    definition: "kod"
+    scenario: "Erişim token'ı"
+    expected_priority: "Orta"
+    priority_rule: "puan 2"
+    expected_action: R4
+    core: true
+    implemented: true
+  - id: L-JJWT-03
+    positive: true
+    category: library
+    component: "jjwt"
+    file: "src/main/java/org/pqcbench/library/JjwtCases.java"
+    marker: "CASE L-JJWT-03"
+    usage_type: SYM
+    algorithm: "HS256"
+    data_lifetime: "-"
+    exposure: "-"
+    definition: "kod"
+    scenario: "İç token"
+    expected_priority: "Düşük"
+    priority_rule: "K1"
+    expected_action: R7
+    core: true
+    implemented: true
+  - id: L-JJWT-04
+    positive: true
+    category: library
+    component: "jjwt"
+    file: "src/main/java/org/pqcbench/library/JjwtCases.java"
+    marker: "CASE L-JJWT-04"
+    usage_type: SIG
+    algorithm: "PS256"
+    data_lifetime: "kısa"
+    exposure: "-"
+    definition: "kod"
+    scenario: "Yenileme token'ı"
+    expected_priority: "Orta"
+    priority_rule: "puan 2"
+    expected_action: R4
+    core: false
+    implemented: true
+  - id: L-JJWT-05
+    positive: true
+    category: library
+    component: "jjwt"
+    file: "src/main/java/org/pqcbench/library/JjwtCases.java"
+    marker: "CASE L-JJWT-05"
+    usage_type: KE
+    algorithm: "RSA-OAEP-256 + A256GCM"
+    data_lifetime: "uzun"
+    exposure: "dış"
+    definition: "kod"
+    scenario: "Kişisel veri taşıyan JWE"
+    expected_priority: "Kritik"
+    priority_rule: "puan 5"
+    expected_action: R4
+    core: true
+    implemented: true
+  - id: L-NIM-01
+    positive: true
+    category: library
+    component: "nimbus-jose-jwt"
+    file: "src/main/java/org/pqcbench/library/NimbusCases.java"
+    marker: "CASE L-NIM-01"
+    usage_type: SIG
+    algorithm: "RS256"
+    data_lifetime: "kısa"
+    exposure: "-"
+    definition: "kod"
+    scenario: "Erişim token'ı"
+    expected_priority: "Orta"
+    priority_rule: "puan 2"
+    expected_action: R4
+    core: true
+    implemented: true
+  - id: L-NIM-02
+    positive: true
+    category: library
+    component: "nimbus-jose-jwt"
+    file: "src/main/java/org/pqcbench/library/NimbusCases.java"
+    marker: "CASE L-NIM-02"
+    usage_type: SIG
+    algorithm: "ES256"
+    data_lifetime: "uzun"
+    exposure: "-"
+    definition: "kod"
+    scenario: "Uzun saklanan imzalı onay kaydı"
+    expected_priority: "Yüksek"
+    priority_rule: "puan 3"
+    expected_action: R4
+    core: true
+    implemented: true
+  - id: L-NIM-03
+    positive: true
+    category: library
+    component: "nimbus-jose-jwt"
+    file: "src/main/java/org/pqcbench/library/NimbusCases.java"
+    marker: "CASE L-NIM-03"
+    usage_type: KE
+    algorithm: "RSA-OAEP-256 + A256GCM"
+    data_lifetime: "kısa"
+    exposure: "iç"
+    definition: "kod"
+    scenario: "İç servise JWE"
+    expected_priority: "Yüksek"
+    priority_rule: "puan 3"
+    expected_action: R4
+    core: true
+    implemented: true
+  - id: L-NIM-04
+    positive: true
+    category: library
+    component: "nimbus-jose-jwt"
+    file: "src/main/java/org/pqcbench/library/NimbusCases.java"
+    marker: "CASE L-NIM-04"
+    usage_type: KE
+    algorithm: "ECDH-ES + A256GCM"
+    data_lifetime: "uzun"
+    exposure: "dış"
+    definition: "kod"
+    scenario: "Mobil istemciye kişisel veri"
+    expected_priority: "Kritik"
+    priority_rule: "puan 5"
+    expected_action: R4
+    core: true
+    implemented: true
+  - id: L-NIM-05
+    positive: true
+    category: library
+    component: "nimbus-jose-jwt"
+    file: "src/main/java/org/pqcbench/library/NimbusCases.java"
+    marker: "CASE L-NIM-05"
+    usage_type: SYM
+    algorithm: "HS256"
+    data_lifetime: "-"
+    exposure: "-"
+    definition: "kod"
+    scenario: "İç token"
+    expected_priority: "Düşük"
+    priority_rule: "K1"
+    expected_action: R7
+    core: false
+    implemented: true
+  - id: L-SEC-01
+    positive: true
+    category: library
+    component: "Spring Security"
+    file: "src/main/java/org/pqcbench/library/SpringSecurityCases.java"
+    marker: "CASE L-SEC-01"
+    usage_type: SIG
+    algorithm: "RS256"
+    data_lifetime: "kısa"
+    exposure: "-"
+    definition: "kod"
+    scenario: "JWT doğrulama (açık anahtar)"
+    expected_priority: "Orta"
+    priority_rule: "puan 2"
+    expected_action: R4
+    core: true
+    implemented: true
+  - id: L-SEC-02
+    positive: true
+    category: library
+    component: "Spring Security"
+    file: "src/main/java/org/pqcbench/library/SpringSecurityCases.java"
+    marker: "CASE L-SEC-02"
+    usage_type: SIG
+    algorithm: "ES256"
+    data_lifetime: "kısa"
+    exposure: "-"
+    definition: "kod"
+    scenario: "JWT doğrulama (JWK Set)"
+    expected_priority: "Orta"
+    priority_rule: "puan 2"
+    expected_action: R4
+    core: true
+    implemented: true
+  - id: L-SEC-03
+    positive: true
+    category: library
+    component: "Spring Security"
+    file: "src/main/java/org/pqcbench/library/SpringSecurityCases.java"
+    marker: "CASE L-SEC-03"
+    usage_type: SIG
+    algorithm: "RS256"
+    data_lifetime: "kısa"
+    exposure: "-"
+    definition: "kod"
+    scenario: "Token üretimi"
+    expected_priority: "Orta"
+    priority_rule: "puan 2"
+    expected_action: R4
+    core: true
+    implemented: true
+  - id: L-SEC-04
+    positive: true
+    category: library
+    component: "Spring Security"
+    file: "src/main/java/org/pqcbench/library/SpringSecurityCases.java"
+    marker: "CASE L-SEC-04"
+    usage_type: SYM
+    algorithm: "BCrypt"
+    data_lifetime: "-"
+    exposure: "-"
+    definition: "kod"
+    scenario: "Parola özeti"
+    expected_priority: "Düşük"
+    priority_rule: "K1"
+    expected_action: R7
+    core: true
+    implemented: true
+  - id: C-TLS-01
+    positive: true
+    category: config
+    component: "Spring Boot"
+    file: "src/main/resources/application.yml"
+    marker: "CASE C-TLS-01"
+    usage_type: KE
+    algorithm: "TLS (server.ssl)"
+    data_lifetime: "kısa"
+    exposure: "dış"
+    definition: "konfig."
+    scenario: "Dışa açık REST API"
+    expected_priority: "Yüksek"
+    priority_rule: "puan 3"
+    expected_action: R1
+    core: true
+    implemented: false
+  - id: C-TLS-02
+    positive: true
+    category: config
+    component: "Spring Boot"
+    file: "src/main/resources/application.properties"
+    marker: "CASE C-TLS-02"
+    usage_type: KE
+    algorithm: "TLS (server.ssl)"
+    data_lifetime: "kısa"
+    exposure: "dış"
+    definition: "konfig."
+    scenario: "Aynısı, properties biçimi"
+    expected_priority: "Yüksek"
+    priority_rule: "puan 3"
+    expected_action: R1
+    core: true
+    implemented: false
+  - id: C-TLS-03
+    positive: true
+    category: config
+    component: "Spring Boot"
+    file: "src/main/resources/application.yml"
+    marker: "CASE C-TLS-03"
+    usage_type: KE
+    algorithm: "mTLS"
+    data_lifetime: "uzun"
+    exposure: "dış"
+    definition: "konfig."
+    scenario: "İş ortağıyla mTLS"
+    expected_priority: "Kritik"
+    priority_rule: "puan 4"
+    expected_action: R1
+    core: false
+    implemented: false
+  - id: C-TLS-04
+    positive: true
+    category: config
+    component: "Spring Boot"
+    file: "src/main/resources/application.yml"
+    marker: "CASE C-TLS-04"
+    usage_type: KE
+    algorithm: "TLS (SSL bundle, PEM EC)"
+    data_lifetime: "kısa"
+    exposure: "dış"
+    definition: "konfig."
+    scenario: "SSL bundle"
+    expected_priority: "Yüksek"
+    priority_rule: "puan 3"
+    expected_action: R1
+    core: true
+    implemented: false
+  - id: C-TLS-05
+    positive: true
+    category: config
+    component: "Spring Boot"
+    file: "src/main/resources/application-prod.yml"
+    marker: "CASE C-TLS-05"
+    usage_type: KE
+    algorithm: "TLS (profil + ${ENV})"
+    data_lifetime: "uzun"
+    exposure: "dış"
+    definition: "konfig."
+    scenario: "Üretim profili"
+    expected_priority: "Kritik"
+    priority_rule: "puan 4"
+    expected_action: R1
+    core: true
+    implemented: false
+  - id: C-OA-01
+    positive: true
+    category: config
+    component: "Spring Security"
+    file: "src/main/resources/application.yml"
+    marker: "CASE C-OA-01"
+    usage_type: SIG
+    algorithm: "jws-algorithms RS256,ES256"
+    data_lifetime: "kısa"
+    exposure: "-"
+    definition: "konfig."
+    scenario: "Resource server"
+    expected_priority: "Orta"
+    priority_rule: "puan 1 -> K5"
+    expected_action: R4
+    core: true
+    implemented: false
+  - id: C-OA-02
+    positive: true
+    category: config
+    component: "Spring Security"
+    file: "src/main/resources/application.yml"
+    marker: "CASE C-OA-02"
+    usage_type: SIG
+    algorithm: "örtük RS256 (yalnızca jwk-set-uri)"
+    data_lifetime: "kısa"
+    exposure: "-"
+    definition: "konfig."
+    scenario: "Resource server"
+    expected_priority: "Orta"
+    priority_rule: "puan 1 -> K5"
+    expected_action: R4
+    core: true
+    implemented: false
+  - id: C-OA-03
+    positive: true
+    category: config
+    component: "Spring Security"
+    file: "src/main/resources/application.yml"
+    marker: "CASE C-OA-03"
+    usage_type: SIG
+    algorithm: "public-key-location (RSA)"
+    data_lifetime: "kısa"
+    exposure: "-"
+    definition: "konfig."
+    scenario: "Resource server"
+    expected_priority: "Orta"
+    priority_rule: "puan 1 -> K5"
+    expected_action: R4
+    core: true
+    implemented: false
+  - id: C-KAF-01
+    positive: true
+    category: config
+    component: "Kafka"
+    file: "src/main/resources/application.yml"
+    marker: "CASE C-KAF-01"
+    usage_type: KE
+    algorithm: "Kafka SSL + mTLS"
+    data_lifetime: "uzun"
+    exposure: "iç"
+    definition: "konfig."
+    scenario: "İşlem kayıtları akışı"
+    expected_priority: "Yüksek"
+    priority_rule: "puan 3"
+    expected_action: R1
+    core: true
+    implemented: false
+  - id: C-KAF-02
+    positive: true
+    category: config
+    component: "Kafka"
+    file: "src/main/resources/application.yml"
+    marker: "CASE C-KAF-02"
+    usage_type: KE
+    algorithm: "Kafka SASL_SSL + SCRAM-SHA-512"
+    data_lifetime: "kısa"
+    exposure: "iç"
+    definition: "konfig."
+    scenario: "Bildirim olayları"
+    expected_priority: "Orta"
+    priority_rule: "puan 2"
+    expected_action: R1
+    core: true
+    implemented: false
+  - id: C-KAF-03
+    positive: true
+    category: config
+    component: "Kafka"
+    file: "src/main/resources/application.yml"
+    marker: "CASE C-KAF-03"
+    usage_type: KE
+    algorithm: "ssl.enabled.protocols / ssl.cipher.suites"
+    data_lifetime: "uzun"
+    exposure: "iç"
+    definition: "konfig."
+    scenario: "Kafka TLS ayarları"
+    expected_priority: "Yüksek"
+    priority_rule: "puan 3"
+    expected_action: R1
+    core: false
+    implemented: false
+  - id: C-KAF-04
+    positive: true
+    category: config
+    component: "Kafka"
+    file: "src/main/resources/application.yml"
+    marker: "CASE C-KAF-04"
+    usage_type: KE
+    algorithm: "spring.kafka.ssl.bundle"
+    data_lifetime: "kısa"
+    exposure: "iç"
+    definition: "konfig."
+    scenario: "Kafka SSL bundle"
+    expected_priority: "Orta"
+    priority_rule: "puan 2"
+    expected_action: R1
+    core: false
+    implemented: false
+  - id: C-JDK-01
+    positive: true
+    category: config
+    component: "JDK"
+    file: "(ayrı modül, JDK 27+)"
+    marker: "CASE C-JDK-01"
+    usage_type: PQC
+    algorithm: "X25519MLKEM768"
+    data_lifetime: "-"
+    exposure: "-"
+    definition: "konfig."
+    scenario: "Hibrit TLS grubu"
+    expected_priority: "Düşük"
+    priority_rule: "K6"
+    expected_action: R7
+    core: false
+    implemented: false
+  - id: F-01
+    positive: true
+    category: artifact
+    component: "PKI"
+    file: "src/main/resources/tls/"
+    marker: "CASE F-01"
+    usage_type: SIG
+    algorithm: "RSA kök CA sertifikası"
+    data_lifetime: "uzun"
+    exposure: "-"
+    definition: "konfig."
+    scenario: "Güven deposundaki kök CA"
+    expected_priority: "Orta"
+    priority_rule: "puan 2"
+    expected_action: R4
+    core: true
+    implemented: false
+  - id: F-02
+    positive: true
+    category: artifact
+    component: "PKI"
+    file: "src/main/resources/tls/"
+    marker: "CASE F-02"
+    usage_type: SIG
+    algorithm: "EC özel anahtar (PEM)"
+    data_lifetime: "kısa"
+    exposure: "-"
+    definition: "konfig."
+    scenario: "TLS özel anahtarı"
+    expected_priority: "Orta"
+    priority_rule: "puan 1 -> K5"
+    expected_action: R4
+    core: true
+    implemented: false
+  - id: F-03
+    positive: true
+    category: artifact
+    component: "PKI"
+    file: "src/main/resources/tls/"
+    marker: "CASE F-03"
+    usage_type: SIG
+    algorithm: "PKCS12 anahtar deposu"
+    data_lifetime: "kısa"
+    exposure: "-"
+    definition: "konfig."
+    scenario: "Anahtar deposu"
+    expected_priority: "Orta"
+    priority_rule: "puan 1 -> K5"
+    expected_action: R4
+    core: false
+    implemented: false
+  - id: P-01
+    positive: true
+    category: dependency
+    component: "jjwt"
+    file: "pom.xml"
+    note: "doğrudan bağımlılık (jjwt-api/impl/jackson 0.13.0)"
+    expected_priority: null
+    expected_action: null
+    core: true
+    implemented: true
+  - id: P-02
+    positive: true
+    category: dependency
+    component: "nimbus-jose-jwt"
+    file: "pom.xml"
+    note: "spring-boot-starter-security-oauth2-resource-server üzerinden geçişli"
+    expected_priority: null
+    expected_action: null
+    core: true
+    implemented: true
+  - id: P-03
+    positive: true
+    category: dependency
+    component: "BouncyCastle"
+    file: "pom.xml"
+    note: "bcprov-jdk18on 1.85, doğrudan"
+    expected_priority: null
+    expected_action: null
+    core: true
+    implemented: true
+  - id: P-04
+    positive: true
+    category: dependency
+    component: "kafka-clients"
+    file: "pom.xml"
+    note: "spring-boot-starter-kafka üzerinden geçişli"
+    expected_priority: null
+    expected_action: null
+    core: true
+    implemented: true
+  - id: P-05
+    positive: true
+    category: dependency
+    component: "Spring Boot"
+    file: "pom.xml"
+    note: "spring-boot-starter-parent 4.2.0"
+    expected_priority: null
+    expected_action: null
+    core: false
+    implemented: true
+  - id: N-01
+    positive: false
+    file: "src/main/resources/application.yml"
+    marker: "CASE N-01"
+    tests: "server.ssl.enabled: false"
+    implemented: false
+  - id: N-02
+    positive: false
+    file: "src/main/resources/application.yml"
+    marker: "CASE N-02"
+    tests: "yorum satırına alınmış jws-algorithms"
+    implemented: false
+  - id: N-03
+    positive: false
+    file: "src/main/java/org/pqcbench/negative/NegativeCases.java"
+    marker: "CASE N-03"
+    tests: "log mesajında algoritma adı"
+    implemented: true
+  - id: N-04
+    positive: false
+    file: "src/main/java/org/pqcbench/negative/NegativeCases.java"
+    marker: "CASE N-04"
+    tests: "Base64/UUID"
+    implemented: true
+  - id: N-05
+    positive: false
+    file: "pom.xml"
+    marker: "CASE N-05"
+    tests: "yalnızca test kapsamındaki bcpkix-jdk18on"
+    implemented: true
+  - id: N-06
+    positive: false
+    file: "src/test/java/org/pqcbench/negative/TestOnlyJwtHelper.java"
+    marker: "CASE N-06"
+    tests: "test kodundaki JWT"
+    implemented: true
+  - id: N-07
+    positive: false
+    file: "src/main/java/org/pqcbench/negative/NegativeCases.java"
+    marker: "CASE N-07"
+    tests: "Javadoc'taki örnek kod"
+    implemented: true
+  - id: N-08
+    positive: false
+    file: "src/main/resources/application.yml"
+    marker: "CASE N-08"
+    tests: "başka bir kütüphanenin 'algorithm' ayarı"
+    implemented: false

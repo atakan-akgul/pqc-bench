@@ -1,0 +1,70 @@
+name: pqc-bench derleme ve CBOMkit taramasi
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build-and-scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+
+      - name: Etiket-kod tutarliligini denetle
+        run: python3 tools/check_markers.py
+
+      - name: Java 25 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Maven ile derle
+        run: mvn -B clean package -DskipTests
+
+      - name: Bagimlilik agacini kaydet
+        run: mvn -B dependency:tree -DoutputFile=dependency-tree.txt
+
+      - name: CBOMkit-action imaj surumunu kaydet
+        run: |
+          docker pull ghcr.io/cbomkit/cbomkit-action:edge
+          docker inspect --format '{{index .RepoDigests 0}}' ghcr.io/cbomkit/cbomkit-action:edge | tee cbomkit-action-image.txt
+
+      - name: CBOMkit-action (sabitlenmis commit)
+        uses: PQCA/cbomkit-action@847c980e33b166603b39578472c9a04bbea238e2
+        env:
+          CBOMKIT_LANGUAGES: java
+
+      - name: CBOMkit-theia kaynagini al (sabitlenmis commit)
+        run: |
+          git clone https://github.com/PQCA/cbomkit-theia /tmp/theia
+          git -C /tmp/theia checkout 13a2b2c250d0090cbc405910eb683e50da27cf8e
+
+      - name: Go kur
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: /tmp/theia/go.mod
+
+      - name: Theia derle ve calistir
+        run: |
+          cd /tmp/theia && go build -o /tmp/cbomkit-theia . && cd -
+          /tmp/cbomkit-theia dir . --ignore "target/,.git/,src/test/" > theia-dir.json
+          /tmp/cbomkit-theia dir . --ignore "target/,.git/,src/test/" -b cbom/cbom.json > theia-enriched.json || echo "enrich adimi basarisiz" > theia-enriched.err
+
+      - name: Sonuclari yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: pqc-bench-sonuclari
+          path: |
+            cbom/
+            theia-*.json
+            theia-*.err
+            cbomkit-action-image.txt
+            dependency-tree.txt
+            expected/labels.yaml
+          if-no-files-found: warn
