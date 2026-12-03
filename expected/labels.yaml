@@ -428,12 +428,12 @@ cases:
     priority_rule: "puan 3"
     expected_action: R1
     core: true
-    implemented: false
+    implemented: true
   - id: C-TLS-02
     positive: true
     category: config
     component: "Spring Boot"
-    file: "src/main/resources/application.properties"
+    file: "src/main/resources/application-legacy.properties"
     marker: "CASE C-TLS-02"
     usage_type: KE
     algorithm: "TLS (server.ssl)"
@@ -445,12 +445,12 @@ cases:
     priority_rule: "puan 3"
     expected_action: R1
     core: true
-    implemented: false
+    implemented: true
   - id: C-TLS-03
     positive: true
     category: config
     component: "Spring Boot"
-    file: "src/main/resources/application.yml"
+    file: "src/main/resources/application-partner.yml"
     marker: "CASE C-TLS-03"
     usage_type: KE
     algorithm: "mTLS"
@@ -462,12 +462,12 @@ cases:
     priority_rule: "puan 4"
     expected_action: R1
     core: false
-    implemented: false
+    implemented: true
   - id: C-TLS-04
     positive: true
     category: config
     component: "Spring Boot"
-    file: "src/main/resources/application.yml"
+    file: "src/main/resources/application-bundle.yml"
     marker: "CASE C-TLS-04"
     usage_type: KE
     algorithm: "TLS (SSL bundle, PEM EC)"
@@ -479,7 +479,7 @@ cases:
     priority_rule: "puan 3"
     expected_action: R1
     core: true
-    implemented: false
+    implemented: true
   - id: C-TLS-05
     positive: true
     category: config
@@ -496,7 +496,7 @@ cases:
     priority_rule: "puan 4"
     expected_action: R1
     core: true
-    implemented: false
+    implemented: true
   - id: C-OA-01
     positive: true
     category: config
@@ -513,12 +513,12 @@ cases:
     priority_rule: "puan 1 -> K5"
     expected_action: R4
     core: true
-    implemented: false
+    implemented: true
   - id: C-OA-02
     positive: true
     category: config
     component: "Spring Security"
-    file: "src/main/resources/application.yml"
+    file: "src/main/resources/application-idp.yml"
     marker: "CASE C-OA-02"
     usage_type: SIG
     algorithm: "örtük RS256 (yalnızca jwk-set-uri)"
@@ -530,12 +530,12 @@ cases:
     priority_rule: "puan 1 -> K5"
     expected_action: R4
     core: true
-    implemented: false
+    implemented: true
   - id: C-OA-03
     positive: true
     category: config
     component: "Spring Security"
-    file: "src/main/resources/application.yml"
+    file: "src/main/resources/application-offline.yml"
     marker: "CASE C-OA-03"
     usage_type: SIG
     algorithm: "public-key-location (RSA)"
@@ -547,7 +547,7 @@ cases:
     priority_rule: "puan 1 -> K5"
     expected_action: R4
     core: true
-    implemented: false
+    implemented: true
   - id: C-KAF-01
     positive: true
     category: config
@@ -564,12 +564,12 @@ cases:
     priority_rule: "puan 3"
     expected_action: R1
     core: true
-    implemented: false
+    implemented: true
   - id: C-KAF-02
     positive: true
     category: config
     component: "Kafka"
-    file: "src/main/resources/application.yml"
+    file: "src/main/resources/application-notify.yml"
     marker: "CASE C-KAF-02"
     usage_type: KE
     algorithm: "Kafka SASL_SSL + SCRAM-SHA-512"
@@ -581,7 +581,7 @@ cases:
     priority_rule: "puan 2"
     expected_action: R1
     core: true
-    implemented: false
+    implemented: true
   - id: C-KAF-03
     positive: true
     category: config
@@ -598,12 +598,12 @@ cases:
     priority_rule: "puan 3"
     expected_action: R1
     core: false
-    implemented: false
+    implemented: true
   - id: C-KAF-04
     positive: true
     category: config
     component: "Kafka"
-    file: "src/main/resources/application.yml"
+    file: "src/main/resources/application-bundle.yml"
     marker: "CASE C-KAF-04"
     usage_type: KE
     algorithm: "spring.kafka.ssl.bundle"
@@ -615,7 +615,7 @@ cases:
     priority_rule: "puan 2"
     expected_action: R1
     core: false
-    implemented: false
+    implemented: true
   - id: C-JDK-01
     positive: true
     category: config
@@ -637,10 +637,9 @@ cases:
     positive: true
     category: artifact
     component: "PKI"
-    file: "src/main/resources/tls/"
-    marker: "CASE F-01"
+    file: "src/main/resources/tls/ca/"
     usage_type: SIG
-    algorithm: "RSA kök CA sertifikası"
+    algorithm: "RSA-4096 kök CA sertifikası ve güven deposu"
     data_lifetime: "uzun"
     exposure: "-"
     definition: "konfig."
@@ -649,15 +648,14 @@ cases:
     priority_rule: "puan 2"
     expected_action: R4
     core: true
-    implemented: false
+    implemented: true
   - id: F-02
     positive: true
     category: artifact
     component: "PKI"
-    file: "src/main/resources/tls/"
-    marker: "CASE F-02"
+    file: "src/main/resources/tls/ec/"
     usage_type: SIG
-    algorithm: "EC özel anahtar (PEM)"
+    algorithm: "EC P-256 özel anahtar ve sertifika (PEM)"
     data_lifetime: "kısa"
     exposure: "-"
     definition: "konfig."
@@ -666,15 +664,14 @@ cases:
     priority_rule: "puan 1 -> K5"
     expected_action: R4
     core: true
-    implemented: false
+    implemented: true
   - id: F-03
     positive: true
     category: artifact
     component: "PKI"
-    file: "src/main/resources/tls/"
-    marker: "CASE F-03"
+    file: "src/main/resources/tls/p12/"
     usage_type: SIG
-    algorithm: "PKCS12 anahtar deposu"
+    algorithm: "PKCS12 anahtar depoları (RSA-2048)"
     data_lifetime: "kısa"
     exposure: "-"
     definition: "konfig."
@@ -683,7 +680,7 @@ cases:
     priority_rule: "puan 1 -> K5"
     expected_action: R4
     core: false
-    implemented: false
+    implemented: true
   - id: P-01
     positive: true
     category: dependency
@@ -736,16 +733,16 @@ cases:
     implemented: true
   - id: N-01
     positive: false
-    file: "src/main/resources/application.yml"
+    file: "src/main/resources/application-dev.yml"
     marker: "CASE N-01"
     tests: "server.ssl.enabled: false"
-    implemented: false
+    implemented: true
   - id: N-02
     positive: false
     file: "src/main/resources/application.yml"
     marker: "CASE N-02"
     tests: "yorum satırına alınmış jws-algorithms"
-    implemented: false
+    implemented: true
   - id: N-03
     positive: false
     file: "src/main/java/org/pqcbench/negative/NegativeCases.java"
@@ -781,4 +778,4 @@ cases:
     file: "src/main/resources/application.yml"
     marker: "CASE N-08"
     tests: "başka bir kütüphanenin 'algorithm' ayarı"
-    implemented: false
+    implemented: true

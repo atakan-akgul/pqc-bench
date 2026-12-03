@@ -14,16 +14,25 @@ geçiş önerisi araçlarını değerlendirmek için açık bir benchmark. Bitir
 | `src/main/java/org/pqcbench/api/` | Doğrudan JCA/JSSE ve BouncyCastle kullanımları (kontrol grubu) |
 | `src/main/java/org/pqcbench/library/` | jjwt, nimbus-jose-jwt, Spring Security kullanımları |
 | `src/main/java/org/pqcbench/negative/` | Negatif vakalar |
-| `src/main/resources/` | Konfigürasyon vakaları (sonraki sürümde) |
+| `src/main/resources/` | Konfigürasyon vakaları: `application.yml` ve profil dosyaları (`application-<profil>.yml/.properties`) |
+| `src/main/resources/tls/` | Kriptografik dosya vakaları: `ca/` (F-01), `ec/` (F-02), `p12/` (F-03). Yalnızca test amaçlı; parola `changeit` |
 | `expected/labels.yaml` | Beklenen sonuçlar (otomatik üretilir) |
 | `tools/gen_labels.py` | Etiket üretici: beklenen öncelikleri dondurulmuş karar tablosundan hesaplar |
 | `tools/check_markers.py` | Kod ile etiketlerin tutarlılık denetimi |
+| `tools/evaluate.py` | Bir veya birden fazla CBOM'u etiketlerle karşılaştırır (recall, precision) |
+| `tools/test_evaluate.py` | Eşleştirme kurallarının birim testi |
+| `results/` | Çalıştırma sonuçlarının arşivi |
 
 ## Vaka işaretleme ve eşleştirme kuralı
 - Her vaka kendi metodunda (veya konfigürasyon bloğunda) yer alır ve `CASE <id>` yorumuyla işaretlenir.
   İşaretçi, kriptografinin belirlendiği satırdadır.
-- **Eşleştirme:** Bir araç bulgusu, işaretçiyi içeren metodun satır aralığına düşüyorsa o vakayı bulmuş sayılır.
-  Negatif bir vakanın aralığına düşen bulgu yanlış pozitiftir.
+- **Eşleştirme (`tools/evaluate.py`):**
+  - Java: bulgu, işaretçiyi içeren metodun (Javadoc dahil) satır aralığındaysa.
+  - YAML: işaretli satır + ondan daha fazla girintili alt satırlar. Properties: tam satır işaret yorumundan ilk boş satıra kadar.
+  - Bir vakanın birden fazla işaretçisi olabilir (ör. SSL bundle tanımı ve kullanıldığı satır); bölgeler birleştirilir.
+  - İç içe bölgelerde bulgu en özel (en küçük) bölgeye atanır.
+  - Kriptografik dosyalar (F-*): dosya yolu etiketteki dizinin altındaysa. Bağımlılıklar (P-*): CBOM'daki kütüphane bileşenleri.
+  - Negatif vakanın bölgesine düşen bulgu yanlış pozitiftir; hiçbir vakaya düşmeyen bulgular da precision hesabına katılır.
 
 ## Beklenen etiketler
 - **Öncelik:** Karar tablosu v1 (dondurulmuş, 3 Aralık 2026) kurallarıyla `tools/gen_labels.py` tarafından hesaplanır.
@@ -35,5 +44,6 @@ GitHub Actions iş akışı (`.github/workflows/bench.yml`) projeyi derler, CBOM
 sabitlenmiş commit'lerle çalıştırır ve sonuçları `pqc-bench-sonuclari` artifact'i olarak yükler.
 
 ## Durum
-- v0.1 (Aralık 2026): API, kütüphane, bağımlılık ve kod düzeyindeki negatif vakalar yazıldı (34/53).
-- Sonraki: konfigürasyon vakaları, kriptografik dosyalar, konfigürasyon düzeyindeki negatif vakalar.
+- v0.1 (3 Aralık 2026): API, kütüphane, bağımlılık ve kod düzeyindeki negatif vakalar (34/53).
+- v0.2 (3 Aralık 2026): konfigürasyon (12), kriptografik dosya (3) ve konfigürasyondaki negatif vakalar (3) eklendi (52/53).
+  Yazılmayan tek vaka: C-JDK-01 (isteğe bağlı; JDK 27+ gerektirir).

@@ -15,7 +15,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Etiket-kod tutarliligini denetle
-        run: python3 tools/check_markers.py
+        run: |
+          python3 tools/check_markers.py
+          python3 tools/test_evaluate.py
 
       - name: Java 25 kur
         uses: actions/setup-java@v4
